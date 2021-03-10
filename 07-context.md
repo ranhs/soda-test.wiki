@@ -1,4 +1,4 @@
-[Context](#home)<br>
+<b>[Context](#home)</b><br>
 [Pending](08-pending)<br>
 [Home](01-home)<br>
 [Async with Promise](06-Asynchronous-test-step-with-Promise)<br>
