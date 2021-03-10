@@ -1,10 +1,11 @@
+[Getting Started](#home)<br>
 [About soda-test](02-about-soda-test)<br>
 [Home](01-home)<br>
 [Getting started with Jest](03.1-getting-started-jest)<br>
 [Getting started with Karma](03.2-getting-started-karma)<br>
 [describe it](04-describe-it)<br>
 
-<h1>Getting Started</h1>
+<h1 name="home">Getting Started</h1></a>
 <p>
 Note: this page describe how to get started when using mocha (for node project)<br>
 In the bottom of this page there are links for pages of getting started using jest or karma (for angular projects)
