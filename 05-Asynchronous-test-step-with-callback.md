@@ -1,8 +1,3 @@
-<b>[Asynchronous Test Step with Callback](#home)</b><br><br>
-[describe it](04-describe-it)<br>
-[Home](01-home)<br>
-[Async with Promise](06-Asynchronous-test-step-with-Promise)<br>
-<h1 name="home">Asynchronous Test Step with Callback</h1>
 <h2>Method with callback</h2>
 <p>
 
@@ -56,3 +51,9 @@ addWithCallback(done: Done): TR {
 }
 ```
 </p>
+<h2></h2>
+<ul>
+<li><a href="06-Asynchronous test step with Promise">Async with Promise</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="04-describe-it">describe it</a></li>
+</ul>
