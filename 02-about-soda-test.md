@@ -1,4 +1,4 @@
-<b>[About Soda Test](#home)</b><br>
+<b>[About Soda Test](#home)</b><br><br>
 [Home](01-home)<br>
 [Getting Started](03-getting-started)<br>
 
