@@ -11,7 +11,7 @@
 <p><a href="10-spies">Spies</a></p>
 <p><a href="11-stubs">Stubs</a></p>
 <P><a href="12-sendbox">SandBox</a></P>
-<p><a href="13-rewire<">Rewire</a></p>
+<p><a href="13-rewire">Rewire</a></p>
 <p><a href="14-importprivate">Import Private</a></p>
 <p><a href="15-supertest">Super Test</a></p>
 <p><a href="16-createstub">Create Stub</a></p>
