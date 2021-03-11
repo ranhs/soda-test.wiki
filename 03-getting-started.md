@@ -1,11 +1,3 @@
-<b>[Getting Started](#home)</b><br><br>
-[About soda-test](02-about-soda-test)<br>
-[Home](01-home)<br>
-[Getting started with Jest](03.1-getting-started-jest)<br>
-[Getting started with Karma](03.2-getting-started-karma)<br>
-[describe it](04-describe-it)<br>
-
-<h1 name="home">Getting Started</h1></a>
 <p>
 Note: this page describe how to get started when using mocha (for node project)<br>
 In the bottom of this page there are links for pages of getting started using jest or karma (for angular projects)
@@ -71,3 +63,10 @@ The result looks like this:
   1 passing (10ms)
 </pre>
 </p>
+<h2></h2>
+<ul>
+<li><a href="03.1 getting started jest">Getting started with Jest</a></li>
+<li><a href="03.2 getting started karma">Getting started with Karma</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href ="04-describe-it">describe it</a></li>
+</ul>
