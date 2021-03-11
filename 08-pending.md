@@ -1,4 +1,4 @@
-<b>[Pending](#home)</b><br>
+<b>[Pending](#home)</b><br><br>
 [Context](07-context)<br>
 [Home](01-home)<br>
 [Control Methods](09-control-methods)<br>
