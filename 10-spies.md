@@ -1,8 +1,3 @@
-<b>[Spies](#home)</b><br><br>
-[Stubs](11-stubs)<br>
-[Home](01-home)<br>
-[Control Methods](09-control-methods)<br>
-<h1 name="home">Spies</h1>
 <h2>Sample code</h2>
 <p>
 The following function (in demo.ts) do some operation and then log a line to console, and also a warnning. In this section we want to validate the log to the console.
@@ -107,3 +102,9 @@ heckSpy6(@spy('./lib', 'DummyClass', 'kuku') kukuSpy: SinonSpy): TR {
 Note that this syntax can also be used in the context/class level<br>
 Note: if you need to spy on the class constrator, just put the name of the libraray and the name of the class, since class constractor is just a function. (*this might not always work)
 </p>
+<h2></h2>
+<ul>
+<li><a href="11-stubs">Stubs</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="09-control-methods">Control Methods</a></li>
+</ul>
