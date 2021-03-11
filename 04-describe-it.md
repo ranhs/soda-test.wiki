@@ -1,4 +1,4 @@
-<b>[Describe It](#home)</b><br>
+<b>[Describe It](#home)</b><br><br>
 [Getting Started](03-getting-started)<br>
 [Home](01-home)<br>
 [Async with Callback](05-Asynchronous-test-step-with-callback)<br>
