@@ -1,10 +1,4 @@
-<b>[Stubs](#home)</b><br><br>
-[Spies](10-spies)<br>
-[Home](01-home)<br>
-[SandBox](12-sendbox)<br>
-<h1 name="home">Stubs</h1>
 <h2>Sample Code</h2>
-<a href="10-spies">Spies</a>
 <p>
 We will use the same method as a sample for this section too:
 
@@ -260,3 +254,9 @@ valueStub: SinonStub
 valueStub: SinonStub
 ```
 </p>
+<h2></h2>
+<ul>
+<li><a href="12-sendbox>SandBox</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="10-spies">Spies</a></li>
+</ul>
