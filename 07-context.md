@@ -1,8 +1,3 @@
-<b>[Context](#home)</b><br><br>
-[Async with Promise](06-Asynchronous-test-step-with-Promise)<br>
-[Home](01-home)<br>
-[Pending](08-pending)<br>
-<h1 name="home">Context</h1>
 You can divide the test-class into contexts. Each context may include once or more test-step methods. By specifing the <b>context</b> decorator with a string argument of the context name (decription) you are string a new context in the class, that will be affected until the next <b>context</b> decorator. Note that test-steps defined in the class before the first <b>context</b> decorator do not belong to any context, or you can say they belong to the global context of the test-class.
 
 ```ts
@@ -63,3 +58,9 @@ When execting the test-code, the test-step divide to their context in the output
       √ should test a promise with chai-as-promise (divide success)
       √ should test a promise with chai-as-promise (divide fails)
 </pre>
+<h2></h2>
+<ul>
+<li><a href="08-pending">Pending</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="06-Asynchronous test step with Promise">Async with Promise</a></li>
+</ul>
