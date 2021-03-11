@@ -1,8 +1,3 @@
-<b>[Pending](#home)</b><br><br>
-[Context](07-context)<br>
-[Home](01-home)<br>
-[Control Methods](09-control-methods)<br>
-<h1 name="home">Pending</h1>
 You may mark the test-step method as pending, by using the <b>pending</b> decorator as well as the <b>it</b> decorator.
 
 ```ts
@@ -24,3 +19,9 @@ In the execution the step will display as pending and will not run. Use this fea
 
   1 pending
 </pre>
+<h2></h2>
+<ul>
+<li><a href="09-control-methods">Control Methods</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="07-context">Context</a></li>
+</ul>
