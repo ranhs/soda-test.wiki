@@ -1,8 +1,3 @@
-<b>[Control Methods](#home)</b><br><br>
-[Pending](08-pending)<br>
-[Home](01-home)<br>
-[Spies](10-spies)<br>
-<h1 name="home">Control Methods</h1>
 <h2>Global Control Methods</h2>
 <p>
 If you define a method in the test-class with one of the names of the control-mehtods, it will be executing during the test execution according to the follwoing. Note that the global control method do not need decorators.<br>
@@ -202,3 +197,9 @@ class Demo {
 ***after-global
 </pre>
 </p>
+<h2></h2>
+<ul>
+<li><a href="10-spies">Spies</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="08-pending">Pending</a></li>
+</ul>
