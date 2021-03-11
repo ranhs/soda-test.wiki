@@ -1,8 +1,3 @@
-<b>[Asynchronous Test Step with Promise](#home)</b><br><br>
-[Async with Callback](05-Asynchronous-test-step-with-callback)<br>
-[Home](01-home)<br>
-[Context](07-context)<br>
-<h1 name="home">Asynchronous Test Step with Promise</h1>
 <h2>Method with Promise</h2>
 <p>
 
@@ -50,3 +45,9 @@ async divideFails(): PTR {
 ```
 Note that when you use the <b>eventually</b> property you must also use the <b>await</b> keyword before the <b>expect</b> method.
 </p>
+<h2></h2>
+<ul>
+<li><a href="07-context">Context</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="05-Asynchronous test step with callback">async with Callback</a></li>
+</ul>
