@@ -1,8 +1,3 @@
-<b>[Describe It](#home)</b><br><br>
-[Getting Started](03-getting-started)<br>
-[Home](01-home)<br>
-[Async with Callback](05-Asynchronous-test-step-with-callback)<br>
-<h1 name="home">Describe It</h1>
 <h2>Demo.ts</h2>
 <p>
 
@@ -81,3 +76,9 @@ class TestDemo {
 ```
 Note that <b>expect</b> method is imported from <b>'soda-test'</b>, but it is the same <b>expect</b> method of the <b>chai</b> libraray. See chai documenation for all you can do with the <b>expect</b> method.
 </p>
+<h2></h2>
+<ul>
+<li><a href="05-Asynchronous test step with callback">Async with Callback</a></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="03-getting started">Getting Started</a></li>
+</ul>
