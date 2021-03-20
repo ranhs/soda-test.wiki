@@ -12,13 +12,13 @@ npm install soda-test --save-dev
 </p>
 <h2>configuration</h2>
 <p>
-Since soda-test is based on mocha, you need to add in package.json in the scripts section the "test" script for running the tests, using the mocha command. In the follwoing example we will run tests on any file that is ends with <b>.test.js</b>:
+Since soda-test is based on mocha, you need to add in package.json in the scripts section the "test" script for running the tests, using the mocha command. In the following example we will run tests on any file that is ends with <b>.test.js</b>:
 
 ```json
 {
    ...
    "scripts": {
-        "test": "cross-env NODE_ENV=development mocha \"./{,!(node_modules)/**}/*.test.js\""
+        "test": "mocha \"./{,!(node_modules)/**}/*.test.js\""
         ...
     }
     ...
@@ -27,7 +27,7 @@ Since soda-test is based on mocha, you need to add in package.json in the script
 </p>
 <h2>Basic sample</h2>
 <p>
-The follwoing code is a sample for a test that checks that 1+1 is 2:
+The following code is a sample for a test that checks that 1+1 is 2:
 
 ```ts
 import { expect, describe, it, TR } from 'soda-test'
