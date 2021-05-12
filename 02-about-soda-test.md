@@ -1,9 +1,9 @@
 <p>
-Soda-Test is a node pacakge that is used for creating unit testing and api tests for other node projects or angular projects.<br>
-This pacakge is combine many existing packages that are often used for creating node unit-tests. When using soda-Test, you don't need to install each of the test-package, you only install soda-test, and you get them all.<br>
-All types, methods, and decreator needed are located in a single point (soda-test index file)<br>
+Soda-Test is a node package that is used for creating unit testing and API tests for other node projects or angular projects.<br>
+This package is combine many existing packages that are often used for creating node unit-tests. When using soda-Test, you don't need to install each of the test-package, you only install soda-test, and you get them all.<br>
+All types, methods, and decorator needed are located in a single point (soda-test index file)<br>
 Soda-Test uses advanced Type-Script features like classed and decorators, and are build to test Type-Script code.<br>
-The following pacakges (or concepts) are included in soda-Test:<br>
+The following packages (or concepts) are included in soda-Test:<br>
 <ul>
 <li>mocha</li>
 <li>jest</li>
@@ -16,7 +16,7 @@ The following pacakges (or concepts) are included in soda-Test:<br>
 </p>
 <h2>decorators</h2>
 <p>
-Decorators in type-script (similar to attributes in C#) are like tags you can put on one of the follwoing:<br>
+Decorators in type-script (similar to attributes in C#) are like tags you can put on one of the following:<br>
 <ul>
 <li>class</li>
 <li>method in a class</li>
@@ -24,7 +24,7 @@ Decorators in type-script (similar to attributes in C#) are like tags you can pu
 <li>argument in a class method</li>
 </ul>
 Soda-Test is using decorators to mark the test-cases, test-steps, and all you need for the test code to be simple and easy to write and understand.<br>
-Decorators are writen like a method call starting with '@' follows with the decorator name, and it may or may not get arguments.<br>
+Decorators are written like a method call starting with '@' follows with the decorator name, and it may or may not get arguments.<br>
 Examples:<br>
 
 ```ts
