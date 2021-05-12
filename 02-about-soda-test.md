@@ -1,8 +1,8 @@
 <p>
-Soda-Test is a node package that is used for creating unit testing and API tests for other node projects or angular projects.<br>
-This package is combine many existing packages that are often used for creating node unit-tests. When using soda-Test, you don't need to install each of the test-package, you only install soda-test, and you get them all.<br>
-All types, methods, and decorator needed are located in a single point (soda-test index file)<br>
-Soda-Test uses advanced Type-Script features like classed and decorators, and are build to test Type-Script code.<br>
+Soda-Test is a node package that is used for creating unit testing and API tests for other node projects or angular projects.<br>
+This package is combining many existing packages that are often used for creating node unit-tests. When using soda-Test, you don't need to install each of the test-package, you only install soda-test, and you get them all.<br>
+All types, methods, and decorator needed are in a single point (soda-test index file)<br>
+Soda-Test uses advanced Type-Script features like classed and decorators and are build to test Type-Script code.<br>
 The following packages (or concepts) are included in soda-Test:<br>
 <ul>
 <li>mocha</li>
