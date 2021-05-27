@@ -37,7 +37,7 @@ class SampleCase {
 
     @it('validates that 1+1 is 2')
     sampleStep(): TR {
-        expects(1+1).to.equal(2)
+        expect(1+1).to.equal(2)
     }
 }
 ```
