@@ -22,4 +22,4 @@
 <p><a href="21-global">Global Sinons</a></p>
 <p><a href="22-testcases">Test Cases</a></p>
 <p><a href="23-testplan">Test Plan</a></p>
-<p><a href="23-configuration">Configuration</a></p>
+<p><a href="24-configuration">Configuration</a></p>
