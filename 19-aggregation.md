@@ -16,24 +16,24 @@ Note that the code does not call the <b>isAuthorized</b> but rater pass the meth
 Since no stub was defined during the load of the <b>app.ts</b> model, the real method of <b>isAuthorized</b> is saved. <br>
 Latter on we run running a test-step that need to stub the <b>isAuthorized</b> method. The stubbing replace the implemenation of <b>isAuthorized</b> with the stub in the <b>auth</b> model and in the exports of the <b>auth</b> model, but the method saved by the <b>delete</b> method is not stubbed, and the "real" method is called during the test, alghough we wanted to stub it.
 </p>
-<h2>createAgrigation</h2>
+<h2>createAggregation</h2>
 <p>
-when loading the <b>app.ts</b> model on the first time (on the other times it is not loaded but read from cache) we don't want <b>delete</b> to save the "real" method of <b>isAuthorized</b> (or it could not be stubbed). We want it to load an agrigation method that called the <b>isAgrigate</b> method in the <b>auth</b> modle.<br>
-Call the method <b>createAgrigation</b> and pass it 2 arguments:
+when loading the <b>app.ts</b> model on the first time (on the other times it is not loaded but read from cache) we don't want <b>delete</b> to save the "real" method of <b>isAuthorized</b> (or it could not be stubbed). We want it to load an aggregation method that called the <b>isAuthorized</b> method in the <b>auth</b> modle.<br>
+Call the method <b>createAggregation</b> and pass it 2 arguments:
 <ol>
-<li>The model path where the method to agrigate it (same as in the import statement)</li>
-<li>The name of the method to agrigate</li>
+<li>The model path where the method to aggregate it (same as in the import statement)</li>
+<li>The name of the method to aggregate</li>
 </ol>
-<b>createAgrigate</b> returns a new method that accsept the same arguments as the method to agrigate, and calls the "real" method of the model, and returns its return value. <b>createAgrigate</b> also replace the the method in the exports of the given model with the agrigation model. The return value of <b>createAgrigation</b> beside beening the agrigation method itself have to other properties:
+<b>createAggregate</b> returns a new method that accept the same arguments as the method to aggregate, and calls the "real" method of the model, and returns its return value. <b>createAggregate</b> also replace the the method in the exports of the given model with the aggregation model. The return value of <b>createAggregation</b> beside being the aggregation method itself have to other properties:
 <ul>
-<li><b>origin</b> - The "real" method that was agrigated.</li>
+<li><b>origin</b> - The "real" method that was aggregated.</li>
 <li><b>restore</b>  - a method that restore the method in the exports of the model, back to the "real" method.
 </ul>
-We can use <b>createAgrigation</b> to solve the above issue by calling it before importing <b>app.ts</b> for the first time, and caling <b>restore</b> on its return value after the import.<br>
-As long as <b>isAuthorized</b> is not stubbed, the code will call the "real" method using the saved agrigation method. But if it is stubbed, the stub method will be called.
+We can use <b>createAggregation</b> to solve the above issue by calling it before importing <b>app.ts</b> for the first time, and caling <b>restore</b> on its return value after the import.<br>
+As long as <b>isAuthorized</b> is not stubbed, the code will call the "real" method using the saved aggregation method. But if it is stubbed, the stub method will be called.
 
 ```ts
-const isAuthrizedAgr = createAgrigation('./auth', 'isAuthorized')
+const isAuthrizedAgr = createAggregation('./auth', 'isAuthorized')
 import { app } from './app'
 isAuthrizedAgr.restore()
 ...
