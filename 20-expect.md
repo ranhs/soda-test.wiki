@@ -418,5 +418,5 @@ expect(rv).to.equal(100)
 <ul>
 <li><a href="21-global">Global Sinons</a></li>
 <li><a href="01-home">Home</a></li>
-<li><a href="19-agrigation">Agrigation</a></li>
+<li><a href="19-aggregation">Aggregation</a></li>
 </ul>
