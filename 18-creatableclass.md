@@ -64,7 +64,7 @@ beforeEach(): void  {
 ```
 <h2></h2>
 <ul>
-<li><a href="19-agrigation">Agrigation</a></li>
+<li><a href="19-aggregation">Aggregation</a></li>
 <li><a href="01-home">Home</a></li>
 <li><a href="17-timers">Timers</a></li>
 </ul>
