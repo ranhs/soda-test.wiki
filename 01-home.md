@@ -17,7 +17,7 @@
 <p><a href="16-createstub">Create Stub</a></p>
 <P><a href="17-timers">Timers</a></p>
 <p><a href="18-creatableclass">Creatable Class</a></p>
-<p><a href="19-agrigation">Agrigation</a></p>
+<p><a href="19-aggregation">Aggregation</a></p>
 <P><a href="20-expect">expect</a></p>
 <p><a href="21-global">Global Sinons</a></p>
 <p><a href="22-testcases">Test Cases</a></p>
