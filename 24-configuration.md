@@ -58,7 +58,7 @@ You may need to create variables inside a module file. To do that define a prope
 In the above example rewire shall add 2 varibles to the config.js (or config.ts) file that is under the lib folder. The added variables are kuku and foo.
 <h2></h2>
 <ul>
-<li></li>
+<li><a href="25-integrationtest">Integration (Component) Test</a></li>
 <li><a href="01-home">Home</a></li>
 <li><a href="23-testplan">Test Plan</a></li>
 </ul>
