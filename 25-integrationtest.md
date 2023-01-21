@@ -2,3 +2,9 @@
 It is only supported when using Karma for the tests, and is relevant only of Angular Components.<br>
 <br>
 <b>TBD</b>
+<h2></h2>
+<ul>
+<li></li>
+<li><a href="01-home">Home</a></li>
+<li><a href="24-configuration">Configuration</a></li>
+</ul>
