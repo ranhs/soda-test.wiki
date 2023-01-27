@@ -105,6 +105,9 @@ The <b>@fixture</b> decorator has an optional second argument, the <i>FixtureOpt
 <b>inputs</b> - Array of strings that are the names of the inputs of the test-component, you need to test. See <b>Testing Component Inputs</b><br>
 <b>outputs</b> - Arrays of strings that are the names of the outpurs of the test-component, you need to test. See <b>Testing Componet Outputs</b><br>
 <b>events</b> - Array of strings that are names of events an inner component may raise. See <b>Simulate Events</b>
+<h2>addEvents() method</h2>
+In order to simulate an event that an inner component may raise, soda-test need to known about those events (regardless of the components that may raise them). Some common events (like <b>click</b> and <b>ngModelChanged</b>) Already known to soda-test. To tell soda-test about more (custom) events you need to call the <b>addEvents</b> method (imported from soda-test), and pass its string arguments (as many as you like) that are names of protentional events. It doesn't heart to all any event-name, even if not used in the test. Alternative way to tell soda-test about potential events, it to put their names in the <i>FixtureOptions</i> parameter of the <b>@fixture</b> decorator in the <b>events</b> property.<br>
+See <b>Simulate Events</b> section.
 <h2></h2>
 <ul>
 <li></li>
