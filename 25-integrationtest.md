@@ -108,6 +108,10 @@ The <b>@fixture</b> decorator has an optional second argument, the <i>FixtureOpt
 <h2>addEvents() method</h2>
 In order to simulate an event that an inner component may raise, soda-test need to known about those events (regardless of the components that may raise them). Some common events (like <b>click</b> and <b>ngModelChanged</b>) Already known to soda-test. To tell soda-test about more (custom) events you need to call the <b>addEvents</b> method (imported from soda-test), and pass its string arguments (as many as you like) that are names of protentional events. It doesn't heart to all any event-name, even if not used in the test. Alternative way to tell soda-test about potential events, it to put their names in the <i>FixtureOptions</i> parameter of the <b>@fixture</b> decorator in the <b>events</b> property.<br>
 See <b>Simulate Events</b> section.
+<h2>SodaDebugElement</h2>
+Each element (the test-component, inner components or event native html elements) has a <i>SodaDebugElement</i> object that represent them.<br>
+To get the <i>SodaDebugElement</i> of the tested-component use the <b>debugElement</b> property of the SodaFixture<br>
+<i>SodaDebugElement</i> is an extension of the <i>DebugElement</i> type defined in <b>TestBed</b>. Like TestBed DebugElement, it can be used to get information about the element, like properties/attributes/styles/classes and child elements. Note that the TestBed DebugElement also gives a way to query the HTML for more elements and also to "trigger and event-handler". Those actions are also possible using <i>SodaDebugElement</i> type, but with a little different API.
 <h2></h2>
 <ul>
 <li></li>
