@@ -19,7 +19,7 @@ export class TestComponent {
 <h3>test.component.spec.ts</h3>
 
 ```ts
-import { describe, it, expect, ComponentFixture, TestBed } from 'soda-test'
+import { describe, it, expect, TR, ComponentFixture, TestBed } from 'soda-test'
 import { TestComponent } from './test.component'
 
 @describe('Test Component')
@@ -27,14 +27,14 @@ class TestComponentTest {
   component: TestComponent
   fixture: ComponentFixture<TestComponent>
 
-  beforeEach() {
+  beforeEach(): void {
     this.fixture = TestBed.createComponent(TestComponent)
     this.component = this.fixture.componentInstance
     this.fixture.detectChanges()
   }
 
   @it('should create')
-  validateCreate() {
+  validateCreate(): TR {
     expect(this.component).to.exist
   }
 }
@@ -57,13 +57,13 @@ Alternatively, you can define the fixture and component as parameters to the tes
 validateCreate(
   @fixture(TestComponent) fixture: SodaFixture<TestComponent>, 
   @component(TestComponent) component: TestComponent
-  )
+  ): TR
 ```
 <h3>test.component.spec.ts</h3>
 fixture & components as members
 
 ```ts
-import { describe, it, expect, SodaFixture, fixture, component } from 'soda-test'
+import { describe, it, expect, TR, SodaFixture, fixture, component } from 'soda-test'
 import { TestComponent } from './test.component'
 
 @describe('Test Component')
@@ -75,7 +75,7 @@ class TestComponentTest {
   component: TestComponent
 
   @it('should create')
-  validateCreate() {
+  validateCreate(): TR {
     expect(this.component).to.exist
   }
 }
@@ -84,7 +84,7 @@ class TestComponentTest {
 fixture & components as parameters
 
 ```ts
-import { describe, it, expect, SodaFixture, fixture, component } from 'soda-test'
+import { describe, it, expect, TR, SodaFixture, fixture, component } from 'soda-test'
 import { TestComponent } from './test.component'
 
 @describe('Test Component')
@@ -93,7 +93,7 @@ class TestComponentTest {
     validateCreate(
         @fixture(TestComponent) fixture: SodaFixture<TestComponent>, 
         @component(TestComponent) component: TestComponent
-        ) {
+        ): TR {
       expect(component).to.exist
     } 
 }
