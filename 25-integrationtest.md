@@ -98,6 +98,13 @@ class TestComponentTest {
     } 
 }
 ```
+<h2>Fixture Options</h2>
+The <b>@fixture</b> decorator has an optional second argument, the <i>FixtureOptions</i>. It is an object that may have any of the following properties (all properties are optional):<br>
+<b>declarations</b> - Array of component class types. If the created component have inner component, you may specify the classes of those components. Component that you specify their classes shall be created as part of the creation of the tested component. However you can not specified them and they will not be created, and you still can test the tested component without them. You can but don't need to specify the tested component class in this property array.<br>
+<b>imports</b> - Array of modules that needed to be imported in order to create the inner component / directives. For example, in order to use the <i>ngModel</i> directive, you need to import the <i>FormsModule</i> module. <br>
+<b>inputs</b> - Array of strings that are the names of the inputs of the test-component, you need to test. See <b>Testing Component Inputs</b><br>
+<b>outputs</b> - Arrays of strings that are the names of the outpurs of the test-component, you need to test. See <b>Testing Componet Outputs</b><br>
+<b>events</b> - Array of strings that are names of events an inner component may raise. See <b>Simulate Events</b>
 <h2></h2>
 <ul>
 <li></li>
