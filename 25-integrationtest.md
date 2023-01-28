@@ -112,6 +112,67 @@ See <b>Simulate Events</b> section.
 Each element (the test-component, inner components or event native html elements) has a <i>SodaDebugElement</i> object that represent them.<br>
 To get the <i>SodaDebugElement</i> of the tested-component use the <b>debugElement</b> property of the SodaFixture<br>
 <i>SodaDebugElement</i> is an extension of the <i>DebugElement</i> type defined in <b>TestBed</b>. Like TestBed DebugElement, it can be used to get information about the element, like properties/attributes/styles/classes and child elements. Note that the TestBed DebugElement also gives a way to query the HTML for more elements and also to "trigger and event-handler". Those actions are also possible using <i>SodaDebugElement</i> type, but with a little different API.
+<h2>Finding inner Elements</h2>
+You can get a <i>SodaDebugElement</i> object of an inner element you can use the <b>query</b> methods of the tested-component <i>SodaDebugElement</i>
+<h3>query.by.css</h3>
+This is the most useful way to get inner elements.<br> 
+finding the element that has the "content" class:
+
+```ts
+let deContent = this.fixture.debugElement.query.by.css('.content')
+```
+Or you can use the short form of this method: queryByCss() that is defined on SodaFixture:
+
+```ts
+let deContent = this.fixture.queryByCss('.content')
+```
+find the element that has a property "id" that equals "a1":
+
+```ts
+let a1 = this.fixture.queryByCss('[id=a1]')
+```
+find the element that its name is "mycomponent":
+
+```ts
+let mc = this.fixture.queryByCss('mycomponent')
+```
+
+For example the following test validate the text of the only paragraph of the TextComponent given above:
+
+```ts
+@describe('Test Component')
+class TestComponentTest {
+
+  @fixture(TestComponent)
+  fixture: SodaFixture<TestComponent>
+
+  @it('have paragraph with expected text')
+  validateCreate(): TR {
+    let p = this.fixture.queryByCss('p')
+    expect(p.text).to.equal('test.component works!')
+  }
+}
+```
+<h3>queryAll.by.css</h3>
+Same as <b>query.by.css</b>, but instead of returning the first element that matches the requested css, (or null if not found), it returns an array of SodaDebugElement(s) that matches the requested css.<br><br>
+Gets all elements with 'content' class:
+
+```ts
+let des = this.fixture.debugElement.queryAll.by.css('.content')
+```
+<h3>queryAllNodes.by.directive</h3>
+Returns array of <i>DebugNode</i>(s) that have the given directive<br><br>
+Gets all nodes of elements that have the <i>HighlightDirective</i> directive
+
+```ts
+let nodes = this.fixture.debugElement.queryAllNodes.by.directive(HighlightDirective)
+```
+<h3>queryAllNodes.by.all</h3>
+Return array of all the <i>DebugNode</i>(s).
+
+```ts
+nodes = this.fixture.debugElement.queryAllNodes.by.all()
+```
 <h2></h2>
 <ul>
 <li></li>
