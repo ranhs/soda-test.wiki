@@ -147,7 +147,7 @@ class TestComponentTest {
   fixture: SodaFixture<TestComponent>
 
   @it('have paragraph with expected text')
-  validateCreate(): TR {
+  validateParagraph(): TR {
     let p = this.fixture.queryByCss('p')
     expect(p.text).to.equal('test.component works!')
   }
@@ -172,6 +172,18 @@ Return array of all the <i>DebugNode</i>(s).
 
 ```ts
 nodes = this.fixture.debugElement.queryAllNodes.by.all()
+```
+<h2>detectChanges</h2>
+Call the <b>SodaFixture.detectChanges()</b> after changing values in the component and before validating the value was rendered in the HTML
+
+```ts
+@it('should update text')
+updateText(): TR {
+  let p = this.fixture.queryByCss('p')
+  this.component.title = "new text"
+  this.fixture.detectChanges()
+  expect(p.text).to.equal('new text')
+}
 ```
 <h2></h2>
 <ul>
