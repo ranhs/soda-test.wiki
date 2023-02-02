@@ -185,6 +185,9 @@ updateText(): TR {
   expect(p.text).to.equal('new text')
 }
 ```
+<h2>Element Text<h2>
+To get the text of element you should check the <i>innerText</i> of the <b>nativeNode of it
+
 <h2></h2>
 <ul>
 <li></li>
