@@ -100,7 +100,7 @@ class TestComponentTest {
 ```
 <h2>Fixture Options</h2>
 The <b>@fixture</b> decorator has an optional second argument, the <i>FixtureOptions</i>. It is an object that may have any of the following properties (all properties are optional):<br>
-<b>declarations</b> - Array of component class types. If the created component have inner component, you may specify the classes of those components. Component that you specify their classes shall be created as part of the creation of the tested component. However you can not specified them and they will not be created, and you still can test the tested component without them. You can but don't need to specify the tested component class in this property array.<br>
+<b>declarations</b> - Array of component class types. If the created component have inner component, you should specify the classes of those components. In this case the inner components are created as part of the creation of the tested component. You can but don't need to specify the tested component class in this property array.<br>
 <b>imports</b> - Array of modules that needed to be imported in order to create the inner component / directives. For example, in order to use the <i>ngModel</i> directive, you need to import the <i>FormsModule</i> module. <br>
 <b>inputs</b> - Array of strings that are the names of the inputs of the test-component, you need to test. See <b>Testing Component Inputs</b><br>
 <b>outputs</b> - Arrays of strings that are the names of the outpurs of the test-component, you need to test. See <b>Testing Componet Outputs</b><br>
@@ -185,8 +185,18 @@ updateText(): TR {
   expect(p.text).to.equal('new text')
 }
 ```
-<h2>Element Text<h2>
-To get the text of element you should check the <i>innerText</i> of the <b>nativeNode of it
+<h2>Element Text</h2>
+To get the text of element you should check the <i>innerText</i> of the <b>nativeNode</b> of it.
+
+```ts
+let p = this.fixture.queryByCss('p')
+expect(p.nativeNode.innerText).to.equal('test.component works!')
+```
+Or you can just use the <b>text</b> property on the <i>DebugElement</i> to get the element text
+
+```ts
+expect(p.text).to.equal('test.component works!')
+```
 
 <h2></h2>
 <ul>
