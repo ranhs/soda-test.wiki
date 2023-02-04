@@ -276,6 +276,37 @@ class TestComponentTest {
   }
 }
 ``` 
+<h2>triggerEventHandler</h2>
+If you want to simulate an event (e.g. a button click) you need on the <i>SodaDebugElement<i> object of the component that raise the event, to get the call a method on the <b>triggerEventHandler</b>. (Note that in the original testbed, the <b>triggerEventHandler</b> is the method itself). The method you call has the same name as the event (e.g. click) and may get the event object as argument. In the case of click you don't have to pass and argument.
+
+```ts
+button.triggerEventHandler.click()
+```
+The following component has a button that advance a count variable (not binded in the example)
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: '<button (click)="onButtonClick()">'
+})
+export class TestComponent {
+  count = 0
+  onButtonClick() {
+    this.count++
+  }
+}
+```
+The following text, validates that the click of the button, advance the counter variable
+
+```ts
+@it('advance the counter when clicking the button')
+clickTheButton(): TR {
+  expect(this.component.count).to.equal(0)
+  const button = this.fixture.queryByCss('button')
+  button.triggerEventHandler.click()
+  expect(this.component.count).to.equal(1)
+}
+```
 <h2></h2>
 <ul>
 <li></li>
