@@ -119,22 +119,22 @@ This is the most useful way to get inner elements.<br>
 finding the element that has the "content" class:
 
 ```ts
-let deContent = this.fixture.debugElement.query.by.css('.content')
+const deContent = this.fixture.debugElement.query.by.css('.content')
 ```
 Or you can use the short form of this method: queryByCss() that is defined on SodaFixture:
 
 ```ts
-let deContent = this.fixture.queryByCss('.content')
+const deContent = this.fixture.queryByCss('.content')
 ```
 find the element that has a property "id" that equals "a1":
 
 ```ts
-let a1 = this.fixture.queryByCss('[id=a1]')
+const a1 = this.fixture.queryByCss('[id=a1]')
 ```
 find the element that its name is "mycomponent":
 
 ```ts
-let mc = this.fixture.queryByCss('mycomponent')
+const mc = this.fixture.queryByCss('mycomponent')
 ```
 
 For example the following test validate the text of the only paragraph of the TextComponent given above:
@@ -148,7 +148,7 @@ class TestComponentTest {
 
   @it('have paragraph with expected text')
   validateParagraph(): TR {
-    let p = this.fixture.queryByCss('p')
+    const p = this.fixture.queryByCss('p')
     expect(p.text).to.equal('test.component works!')
   }
 }
@@ -158,7 +158,7 @@ Same as <b>query.by.css</b>, but instead of returning the first element that mat
 Gets all elements with 'content' class:
 
 ```ts
-let des = this.fixture.debugElement.queryAll.by.css('.content')
+const des = this.fixture.debugElement.queryAll.by.css('.content')
 ```
 <h3>queryAllNodes.by.directive</h3>
 Returns array of <i>DebugNode</i>(s) that have the given directive<br><br>
@@ -179,7 +179,7 @@ Call the <b>SodaFixture.detectChanges()</b> after changing values in the compone
 ```ts
 @it('should update text')
 updateText(): TR {
-  let p = this.fixture.queryByCss('p')
+  const p = this.fixture.queryByCss('p')
   this.component.title = "new text"
   this.fixture.detectChanges()
   expect(p.text).to.equal('new text')
@@ -189,7 +189,7 @@ updateText(): TR {
 To get the text of element you should check the <i>innerText</i> of the <b>nativeNode</b> of it.
 
 ```ts
-let p = this.fixture.queryByCss('p')
+const p = this.fixture.queryByCss('p')
 expect(p.nativeNode.innerText).to.equal('test.component works!')
 ```
 Or you can just use the <b>text</b> property on the <i>DebugElement</i> to get the element text
@@ -212,7 +212,7 @@ export class TestComponent {
 ```ts
 @it('should update text')
 updateText(): TR {
-  let tb = this.fixture.queryByCss('input')
+  const tb = this.fixture.queryByCss('input')
   expect(tb.text).to.equal('test.component works!')
   this.component.title = "new text"
   this.fixture.detectChanges()
@@ -224,7 +224,7 @@ In above case (when <i>ngModel</i> is used, use can also use the <b>text</b> pro
 ```ts
 @it('should update from model')
 updateFromModel(): TR {
-  let tb = this.fixture.queryByCss('input')
+  const tb = this.fixture.queryByCss('input')
   expect(tb.text).to.equal('test.component works!')
   console.log(typeof tb.nativeElement.innerText)
   tb.text = "text2"
@@ -238,7 +238,7 @@ In the following component there are 2 text-boxes and one div. The div always di
 
 ```ts
 @Component({
-  selector: 'app-test',
+  selector: 'app-concater',
   template: `
     <input id="a1" type="text" [(ngModel)]="text1"><br>
     <input id="a2" type="text" [(ngModel)]="text2"><br>
