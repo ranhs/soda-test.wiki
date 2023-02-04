@@ -197,7 +197,85 @@ Or you can just use the <b>text</b> property on the <i>DebugElement</i> to get t
 ```ts
 expect(p.text).to.equal('test.component works!')
 ```
+The <b>text</b> property can also be used when the <i>ngModel</i> directive is used
 
+```ts
+@Component({
+  selector: 'app-test',
+  template: '<input type="text" [(ngModel)]="title">'
+})
+export class TestComponent {
+  title = 'test.component works!'
+}
+```
+
+```ts
+@it('should update text')
+updateText(): TR {
+  let tb = this.fixture.queryByCss('input')
+  expect(tb.text).to.equal('test.component works!')
+  this.component.title = "new text"
+  this.fixture.detectChanges()
+  expect(tb.text).to.equal('new text')
+}
+```
+In above case (when <i>ngModel</i> is used, use can also use the <b>text</b> property to change the text in the model and validate the binding to the component
+
+```ts
+@it('should update from model')
+updateFromModel(): TR {
+  let tb = this.fixture.queryByCss('input')
+  expect(tb.text).to.equal('test.component works!')
+  console.log(typeof tb.nativeElement.innerText)
+  tb.text = "text2"
+  expect(this.component.title).to.equal('text2')
+  this.fixture.detectChanges()
+  console.log(tb.nativeElement)
+}
+```
+<h2>Concater Example</h2>
+In the following component there are 2 text-boxes and one div. The div always display the concatenated text of the 2 text-boxes:
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: `
+    <input id="a1" type="text" [(ngModel)]="text1"><br>
+    <input id="a2" type="text" [(ngModel)]="text2"><br>
+    <div id="d1">{{text1}}{{text2}}</div>
+  `
+})
+export class ConcaterComponent {
+  text1=""
+  text2=""
+}
+```
+The following test, update the text of the 2 text-boxes, and validate the div text, then it updated the text of one of the text-boxes and validate the div text is updated accordantly.
+
+```ts
+@describe('Test Component')
+class TestComponentTest {
+
+  @fixture(ConcaterComponent,{imports: [FormsModule]})
+  fixture: SodaFixture<ConcaterComponent>
+  @component(ConcaterComponent)
+  component: ConcaterComponent
+
+  @it('should update text')
+  updateText(): TR {
+    const tb1 = this.fixture.queryByCss('[id=a1]')
+    const tb2 = this.fixture.queryByCss('[id=a2]')
+    const div = this.fixture.queryByCss('[id=d1]')
+    tb1.text = "ABC"
+    tb2.text = "123"
+    this.fixture.detectChanges();
+    expect(div.text).to.equal('ABC123')
+    tb1.text = "ABCD"
+    this.fixture.detectChanges();
+    expect(div.text).to.equal('ABCD123')
+  }
+}
+``` 
 <h2></h2>
 <ul>
 <li></li>
