@@ -321,8 +321,8 @@ export class TestComponent {
   }
 }
 ```
-We want to test the <i>ievent</i> event that the <i>mycomponent</i> component defines. We want to validate that when <i>mycomponent</i> raise the <i>ievent</i> the method <i>onMyComponentEvent</i> is called with the relevant argument.<br>
-First we create a test code that define the tested-component and a method to write the test in:
+We want to test the <i>ievent</i> event that the <i>mycomponent</i> component defines. We want to validate that when <i>mycomponent</i> raises the <i>ievent</i> the method <i>onMyComponentEvent</i> is called with the relevant argument.<br>
+First we shall create a test code that define the tested-component and a method to write the test in:
 
 ```ts
 @describe('Test Component')
@@ -357,13 +357,13 @@ In the test method, we shall first find the <i>mycomponent</i> DebugElement:
 ```ts
     const mycomponent = this.fixture.queryByCss('mycomponent')
 ```
-Now, we wants to simulate the <i>ievent</i> event. This is done my call a method of that name on the <i>triggerEventHandler</i> property
+Now, we wants to simulate the <i>ievent</i> event. This is done by calling a method of that name on the <i>triggerEventHandler</i> property
 
 ```ts
     mycomponent.triggerEventHandler.ievent("test-data")
 ```
-However this code cannot work in TypeScript as written above, since the property <i>triggerEventHandler<i> does not contains <i>ievent</i> method.<br>
-to solve that we can define a new interface that shall hold the custom event(s) we need to test. This interface may extends the <i>CommonEvents</i> defined by soda-test, but doesn't have to.
+However this code cannot work in TypeScript as written above, since the property <i>triggerEventHandler</i> does not contains <i>ievent</i> method.<br>
+to solve that we can define a new interface that shall hold the custom event(s) we need to test. This interface may extends the <i>CommonEvents</i> defined by soda-test, but it doesn't have to.
 
 ```ts
 interface MyEvents extends CommonEvents {
@@ -371,7 +371,7 @@ interface MyEvents extends CommonEvents {
 }
 ```
 Now we need to tell soda-test to use this interface instead of the default <i>CommonEvents</i>. There are 2 options to do this:<br>
-1. on the fixture time use this interface as a second generic argument (this is the recommended way):
+1. on the fixture declaration use this interface as a second generic argument (this is the recommended way):
 
 ```ts
 fixture: SodaFixture<TestComponent, MyEvents>
@@ -437,12 +437,113 @@ class TestComponentTest {
 
   @it('call onMyComponentEvent() method of the event data when ievent is raised from mycomponent')
   eventWasCalled( @spy(TestComponent.prototype, 'onMyComponentEvent') onMyComponentEventSpy: SinonSpy): TR {
-    const mycomponent = this.fixture.queryByCss<MyEvents>('mycomponent')
+    const mycomponent = this.fixture.queryByCss('mycomponent')
     mycomponent.triggerEventHandler.ievent("test-data")
     expect(onMyComponentEventSpy).to.have.been.calledWithExactly('test-data')
   }
 }
 ```
+<h2>Custom Attributes</h2>
+Let's say we want to test the following component:
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: '<mycomponent [ikey]="mycomponentkey">My Component</mycomponent>'
+})
+export class TestComponent {
+    mycomponentkey: string
+}
+```
+We want to test the <i>ikey</i> attribute of the <i>mycomopnentkey</i>. We want to validate that the <i>mycomponentkey</i> member is binded to the <i>ikey</i> attribute of the <i>mycomponent</i> element.<br>
+For this test we must have a component for the <i>mycomponent</i> element. We can use the real component, or use a stub component, as in the previous example. We shall use the stub component in this example too.
+
+```ts
+@Component({selector: 'mycomponent'})
+class MyComponentStub {
+}
+
+@describe('Test Component')
+class TestComponentTest {
+
+  @fixture(TestComponent, {
+    declarations: [MyComponentStub]
+  })
+  fixture: SodaFixture<TestComponent>
+  @component(TestComponent)
+  component: TestComponent
+
+  @it('binds the mycomponentkey member to the ikey attribute on mycomponent')
+  attributeWasUpdated(): TR {
+  }
+}
+```
+We are getting an error: <b>Can't bind to 'ikey' since it isn't a known property of 'mycomponent'</b><br>
+This time we must some this, or we cannot test the <i>ikey</i> attribute<br>
+To solve this we shall define an <i>Input</i> in the stub element:
+
+```ts
+@Component({selector: 'mycomponent'})
+class MyComponentStub {
+  @Input()
+  ikey: string
+}
+```
+Now the property is binded, and we can start writing the test.<br>
+We shall start by finding the <i>mycomponent</i> DebugElement:
+
+```ts
+    const mycomponent = this.fixture.queryByCss('mycomponent')
+```
+And set a test value to the binded member of the main component object:
+
+```ts
+    this.component.mycomponentkey = "test-key-value"
+```
+We need to call <i>detectChanges</i> so the new value shall be propagated to the stub component
+
+```ts
+    this.fixture.detectChanges()
+```
+to get the value of the <i>ikey</i> attribute, use the <i>attributres</i> property of the <i>mycomponent</i> debug element
+
+```ts
+    expect(mycomponent.attributes.ikey).to.equal('test-key-value')
+```
+Note that we are checking the <i>ikey</i> attribute. This is the name of the member in the inner components (stub component in our case). The easiest way is to give it the same name as property in the HTML. If for some reason it has a different name, you should use the name of the member in the inner component class. <br>
+The full test code:
+<h3>test.compoenent.spec.ts</h3>
+
+```ts
+import { describe, it, expect, TR, SodaFixture, fixture, component } from 'soda-test'
+import { TestComponent } from './test.component'
+import { Component, Input } from '@angular/core'
+
+
+@Component({selector: 'mycomponent'})
+class MyComponentStub {
+  @Input()
+  ikey: string
+}
+
+@describe('Test Component')
+class TestComponentTest {
+
+  @fixture(TestComponent, {
+    declarations: [MyComponentStub]
+  })
+  fixture: SodaFixture<TestComponent>
+  @component(TestComponent)
+  component: TestComponent
+
+  @it('binds the mycomponentkey member to the ikey attribute on mycomponent')
+  attributeWasUpdated(): TR {
+    const mycomponent = this.fixture.queryByCss('mycomponent')
+    this.component.mycomponentkey = "test-key-value"
+    this.fixture.detectChanges()
+    expect(mycomponent.attributes.ikey).to.equal('test-key-value')
+  }
+}```
 <h2></h2>
 <ul>
 <li></li>
