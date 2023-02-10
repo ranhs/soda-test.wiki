@@ -307,6 +307,142 @@ clickTheButton(): TR {
   expect(this.component.count).to.equal(1)
 }
 ```
+<h2>Custom Event</h2>
+Let's say we want to test the following component:
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: '<mycomponent (ievent)="onMyComponentEvent($event)">My Component</mycomponent>'
+})
+export class TestComponent {
+  onMyComponentEvent(data: any) {
+    // do somthing
+  }
+}
+```
+We want to test the <i>ievent</i> event that the <i>mycomponent</i> component defines. We want to validate that when <i>mycomponent</i> raise the <i>ievent</i> the method <i>onMyComponentEvent</i> is called with the relevant argument.<br>
+First we create a test code that define the tested-component and a method to write the test in:
+
+```ts
+@describe('Test Component')
+class TestComponentTest {
+  @fixture(TestComponent)
+  fixture: SodaFixture<TestComponent>
+  @component(TestComponent)
+  component: TestComponent
+
+  @it('call onMyComponentEvent() method of the event data when ievent is raised from mycomponent')
+  eventWasCalled(): TR {
+  }
+}
+```
+Note that the tested-component need to create an inner component with the <b>mycomponent</b> selector, and since we did not specified it, it cannot do this. You can still write the test with this component missing, but you will get an error in the console during the test. To avoid this we shall create a stub component (Since we don't want to use the real component)
+
+```ts
+@Component({selector: 'mycomponent'})
+class MyComponentStub {
+}
+```
+To make the test-component use the stub-component, we need to specified its class when defining the fixture:
+
+```ts
+  @fixture(TestComponent, {
+    declarations: [MyComponentStub]
+  })
+  fixture: SodaFixture<TestComponent>
+```
+In the test method, we shall first find the <i>mycomponent</i> DebugElement:
+
+```ts
+    const mycomponent = this.fixture.queryByCss('mycomponent')
+```
+Now, we wants to simulate the <i>ievent</i> event. This is done my call a method of that name on the <i>triggerEventHandler</i> property
+
+```ts
+    mycomponent.triggerEventHandler.ievent("test-data")
+```
+However this code cannot work in TypeScript as written above, since the property <i>triggerEventHandler<i> does not contains <i>ievent</i> method.<br>
+to solve that we can define a new interface that shall hold the custom event(s) we need to test. This interface may extends the <i>CommonEvents</i> defined by soda-test, but doesn't have to.
+
+```ts
+interface MyEvents extends CommonEvents {
+  ievent(data: any): void
+}
+```
+Now we need to tell soda-test to use this interface instead of the default <i>CommonEvents</i>. There are 2 options to do this:<br>
+1. on the fixture time use this interface as a second generic argument (this is the recommended way):
+
+```ts
+fixture: SodaFixture<TestComponent, MyEvents>
+```
+2. or you can pass it to the method that finding the component to test (all the method can except this as generic argument):
+
+```ts
+    const mycomponent = this.fixture.queryByCss<MyEvents>('mycomponent')
+```
+This shall solve the TypeScript problem so we can call the <i>ievent</i> method, but this method still does not exists in runtime.<br>
+To add more methods for raising custom event you can do one of the followings:<br>
+1. call the <i>addEvent</i> methods outside of any class and pass it the name(s) of all custom events
+
+```ts
+addEvents('ievent')
+```
+2. or you can pass those event names when defining the fixture (this is the recommended way)
+
+```ts
+  @fixture(TestComponent, {
+    declarations: [MyComponentStub],
+    events: ['ievent']
+  })
+  fixture: SodaFixture<TestComponent, MyEvents>
+```
+Now we can simulate the event as written above.<br>
+How shall we check if the <i>onMyComponentEvent</i> was called. We can test its side effects, if it has ones and ones that we can check, but a better way is to define a spy on this method. This is a method of the <i>TestComponent</i> class, and it is defined on its prototype. In this example we shall define the spy as an argument to the test methods:
+
+```ts
+eventWasCalled( @spy(TestComponent.prototype, 'onMyComponentEvent') onMyComponentEventSpy: SinonSpy): TR {
+```
+Now we can use the spy argument to validate the method was called, with the right argument:
+
+```ts
+  expect(onMyComponentEventSpy).to.have.been.calledWithExactly('test-data')
+```
+This is the full test code:
+<h3>test.component.spec.ts</h3>
+
+```ts
+import { describe, it, expect, TR, SodaFixture, fixture, component, CommonEvents, spy, SinonSpy } from 'soda-test'
+import { TestComponent } from './test.component'
+import { Component } from '@angular/core'
+
+interface MyEvents extends CommonEvents {
+  ievent(data: any): void
+}
+
+@Component({selector: 'mycomponent'})
+class MyComponentStub {
+}
+
+@describe('Test Component')
+class TestComponentTest {
+
+  @fixture(TestComponent, {
+    declarations: [MyComponentStub],
+    events: ['ievent']
+  })
+  fixture: SodaFixture<TestComponent, MyEvents>
+  @component(TestComponent)
+  component: TestComponent
+
+  @it('call onMyComponentEvent() method of the event data when ievent is raised from mycomponent')
+  eventWasCalled( @spy(TestComponent.prototype, 'onMyComponentEvent') onMyComponentEventSpy: SinonSpy): TR {
+    const mycomponent = this.fixture.queryByCss<MyEvents>('mycomponent')
+    mycomponent.triggerEventHandler.ievent("test-data")
+    expect(onMyComponentEventSpy).to.have.been.calledWithExactly('test-data')
+  }
+}
+```
 <h2></h2>
 <ul>
 <li></li>
