@@ -455,7 +455,7 @@ export class TestComponent {
     mycomponentkey: string
 }
 ```
-We want to test the <i>ikey</i> attribute of the <i>mycomopnentkey</i>. We want to validate that the <i>mycomponentkey</i> member is binded to the <i>ikey</i> attribute of the <i>mycomponent</i> element.<br>
+We want to test the <i>ikey</i> attribute of the <i>mycomopnent</i> element. We want to validate that the <i>mycomponentkey</i> member is binded to the <i>ikey</i> attribute of the <i>mycomponent</i> element.<br>
 For this test we must have a component for the <i>mycomponent</i> element. We can use the real component, or use a stub component, as in the previous example. We shall use the stub component in this example too.
 
 ```ts
@@ -479,7 +479,7 @@ class TestComponentTest {
 }
 ```
 We are getting an error: <b>Can't bind to 'ikey' since it isn't a known property of 'mycomponent'</b><br>
-This time we must some this, or we cannot test the <i>ikey</i> attribute<br>
+This time we must solve this, or we cannot test the <i>ikey</i> attribute<br>
 To solve this we shall define an <i>Input</i> in the stub element:
 
 ```ts
