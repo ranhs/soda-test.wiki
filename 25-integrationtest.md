@@ -560,8 +560,8 @@ export class TestComponent {
 }
 ```
 The component has an input called <i>t1</i> that is bind to the t1 member of the component instance. This text is also display in the (only) div that this component has.<br>
-To test inputs of the tested component we need to specified in the fixture-options that <b>input</b> property, with the value of an array of string representing the inputs of the tested component.<br>
-Note that in this example the name of the input is the same as the name of the member variable, if the names are different, you need to specify the name of the input, not the name of the member varible.
+To test inputs of the tested component we need to specified in the fixture-options that <b>inputs</b> property, with the value of an array of string representing the inputs of the tested component.<br>
+Note that in this example the name of the input is the same as the name of the member variable, if the names are different, you need to specify the name of the input, not the name of the member variable.
 
 ```ts
 @fixture(TestComponent, {inputs: ['t1']})
@@ -592,6 +592,68 @@ validateInputInView(): TR {
   this.fixture.detectChanges();
   const div = this.fixture.queryByCss('div')
   expect(div.text).to.equal('Text to Display')
+}
+```
+<h2>Testing Component Outputs</h2>
+The tested component may also have outputs of its own.<br>
+let's look at this example:
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: `<input type="text" [(ngModel)]="text1"><br>
+             <button (click)="onSend()">Send</button>`
+})
+export class TestComponent {
+    @Output()
+    t1 = new EventEmitter<string>()
+
+    text1: string
+
+    onSend() {
+        this.t1.emit(this.text1)
+    }
+}
+```
+The component has a text-box and a <b>Send</b> button. When clicking on the Send Button the text in the edit box is emitted to the component output <i>t1</i>. Note that the output <i>t1</i> is bind to the component instance member variable t1.<br>
+To test outputs of the tested component we need to specified in the fixture-options that <b>outputs</b> property, with the value of an array of string representing the outputs of the tested component.<br>
+Note that in this example the name of the output is the same as the name of the member variable, if the names are different, you need to specify the name of the output, not the name of the member variable.
+
+```ts
+@fixture(TestComponent, {outputs: ['t1']})
+fixture: SodaFixture<TestComponent>
+```
+In the test code you can register on the output, by using the property <b>events</b> on the SodaFixture object. This property is an <i>EventEmitter</i>. Call the <b>on</b> method on it, passing it the name of the output and a method that shall be called when the output is emitted.<br>
+
+```ts
+const t1Calls: string[] = []
+this.fixture.events.on('t1', (data: string)=> t1Calls.push(data))
+```
+In this example we save the calls on the output to the <i>t1Calls</i> array, to be validated latter on.<br>
+To simulate the output emit, you can call <b>emit</b> on the component <i>EventEmitter</i> member variable:
+
+```ts
+@it('should bind the t1 member event to the t1 output')
+validateInput(): TR {
+  const t1Calls: string[] = []
+  this.fixture.events.on('t1', (data: string)=> t1Calls.push(data))
+  this.component.t1.emit('DumyEventData')
+  expect(t1Calls).to.deep.equal(['DumyEventData'])
+}
+```
+Or, in this example, you can set the text-box value, push the <b>Send</b> button, and then validate that the output event was emitted:
+
+```ts
+@it('should send the text from the text-box to the output')
+validateInputInView(): TR {
+  const t1Calls: string[] = []
+  this.fixture.events.on('t1', (data: string)=> t1Calls.push(data))
+  const tb = this.fixture.queryByCss('input')
+  const button = this.fixture.queryByCss('button')
+  tb.text = 'Text-Box Text'
+  this.fixture.detectChanges()
+  button.triggerEventHandler.click()
+  expect(t1Calls).to.deep.equal(['Text-Box Text'])
 }
 ```
 <h2></h2>
