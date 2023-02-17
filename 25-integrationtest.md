@@ -543,7 +543,57 @@ class TestComponentTest {
     this.fixture.detectChanges()
     expect(mycomponent.attributes.ikey).to.equal('test-key-value')
   }
-}```
+}
+```
+<h2>Testing Component Inputs</h2>
+The tested component may have inputs of its own.<br>
+let's look at this exapmle:
+
+```ts
+@Component({
+  selector: 'app-test',
+  template: '<div>{{t1}}</div>'
+})
+export class TestComponent {
+    @Input()
+    t1: string
+}
+```
+The component has an input called <i>t1</i> that is bind to the t1 member of the component instance. This text is also display in the (only) div that this component has.<br>
+To test inputs of the tested component we need to specified in the fixture-options that <b>input</b> property, with the value of an array of string representing the inputs of the tested component.<br>
+Note that in this example the name of the input is the same as the name of the member variable, if the names are different, you need to specify the name of the input, not the name of the member varible.
+
+```ts
+@fixture(TestComponent, {inputs: ['t1']})
+fixture: SodaFixture<TestComponent>
+```
+In the test code you can set the value of the input, by using the property <b>inputs</b> on the SodaFixture object, and set the property with the name of the input on the <b>inputs</b> property
+
+```ts
+this.fixture.inputs.t1 = 'TestText'
+```
+After calling <b>detectChanges</b> you can validate for example the value was saved in the member variable:
+
+```ts
+@it('should bind the t1 input to the t1 member')
+validateInput(): TR {
+  this.fixture.inputs.t1 = 'TestText'
+  this.fixture.detectChanges();
+  expect(this.component.t1).to.equal('TestText')
+}
+```
+
+Or you can validate that the text of the input (in this example) is displayed in the div
+
+```ts
+@it('should have the text of the t1 input')
+validateInputInView(): TR {
+  this.fixture.inputs.t1 = 'Text to Display'
+  this.fixture.detectChanges();
+  const div = this.fixture.queryByCss('div')
+  expect(div.text).to.equal('Text to Display')
+}
+```
 <h2></h2>
 <ul>
 <li></li>
