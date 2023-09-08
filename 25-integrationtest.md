@@ -634,7 +634,7 @@ To simulate the output emit, you can call <b>emit</b> on the component <i>EventE
 
 ```ts
 @it('should bind the t1 member event to the t1 output')
-validateInput(): TR {
+validateOutput(): TR {
   const t1Calls: string[] = []
   this.fixture.events.on('t1', (data: string)=> t1Calls.push(data))
   this.component.t1.emit('DumyEventData')
@@ -645,7 +645,7 @@ Or, in this example, you can set the text-box value, push the <b>Send</b> button
 
 ```ts
 @it('should send the text from the text-box to the output')
-validateInputInView(): TR {
+validateOutputInView(): TR {
   const t1Calls: string[] = []
   this.fixture.events.on('t1', (data: string)=> t1Calls.push(data))
   const tb = this.fixture.queryByCss('input')
